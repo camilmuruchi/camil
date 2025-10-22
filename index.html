@@ -1,0 +1,94 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>ZONA INFORMATICA BOLIVIA</title>
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.2/css/all.min.css" />
+  <link rel="stylesheet" href="cyberpunk.css" />
+</head>
+<body data-page="index">
+  <header class="perfil">
+    <h1>ZONA INFORMATICA BOLIVIA</h1>
+
+    <div class="login-container">
+      <a href="login.html" class="btn-login" id="login-link">
+        <i class="fa-solid fa-user"></i> Iniciar Sesión / Registrarse
+      </a>
+      <a href="#" class="btn-login" id="logout-link" style="display: none; background-color: #b71c1c;">
+        <i class="fa-solid fa-sign-out-alt"></i> Cerrar Sesión
+      </a>
+      <a href="admin.html" class="btn-login" id="admin-link" style="display: none; background-color: #7b1917;">
+        <i class="fa-solid fa-user-shield"></i> Panel de Admin
+      </a>
+      <!-- Enlace Ofertas que sólo se muestra si hay usuario logueado -->
+      <a href="ofertas.html" class="btn-login" id="ofertas-link" style="display: none; background-color: #e53935;">
+        <i class="fa-solid fa-tag"></i> Ofertas
+      </a>
+    </div>
+
+    <div class="redes-sociales">
+      <a href="https://api.whatsapp.com/send?phone=59169868000" target="_blank" aria-label="WhatsApp"><i class="fab fa-whatsapp"></i></a>
+      <a href="https://www.tiktok.com/@zona_informatica_bolivia" target="_blank" aria-label="TikTok"><i class="fab fa-tiktok"></i></a>
+      <a href="https://www.facebook.com/share/17AtxUfT5u/" target="_blank" aria-label="Facebook"><i class="fab fa-facebook"></i></a>
+    </div>
+  </header>
+
+  <main>
+    <section class="contenedor-filtros">
+      <h3>Filtrar por Marca</h3>
+      <div class="opciones-filtro" id="filtro-marcas">
+        <label><input type="checkbox" value="asus" /> Asus</label>
+        <label><input type="checkbox" value="dell" /> Dell</label>
+        <label><input type="checkbox" value="lenovo" /> Lenovo</label>
+        <label><input type="checkbox" value="hp" /> HP</label>
+        <label><input type="checkbox" value="msi" /> MSI</label>
+        <label><input type="checkbox" value="huawei" /> Huawei</label>
+        <label><input type="checkbox" value="gateway" /> Gateway</label>
+      </div>
+    </section>
+
+    <section id="proy-pr" class="seccion-equipos"><h2>IMPRESORAS Y PROYECTORES</h2><div class="contenedor-tarjetas"></div></section>
+    <section id="monitor" class="seccion-equipos"><h2>MONITORES Y PANTALLAS</h2><div class="contenedor-tarjetas"></div></section>
+    <section id="pcs" class="seccion-equipos"><h2>PC ORIGINALES Y ALL IN ONE</h2><div class="contenedor-tarjetas"></div></section>
+    <section id="celeron" class="seccion-equipos"><h2>CELERON, PENTIUM</h2><div class="contenedor-tarjetas"></div></section>
+    <section id="i3-r3" class="seccion-equipos"><h2>Core i3 y Ryzen 3</h2><div class="contenedor-tarjetas"></div></section>
+    <section id="i5-r5" class="seccion-equipos"><h2>Core i5 y Ryzen 5</h2><div class="contenedor-tarjetas"></div></section>
+    <section id="i7-r7" class="seccion-equipos"><h2>Core i7 y Ryzen 7</h2><div class="contenedor-tarjetas"></div></section>
+    <section id="i9-r9" class="seccion-equipos"><h2>Core i9 y Ryzen 9</h2><div class="contenedor-tarjetas"></div></section>
+    <section id="gamer" class="seccion-equipos"><h2>Equipos Gamer</h2><div class="contenedor-tarjetas"></div></section>
+    <section id="liquidacion" class="seccion-equipos"><h2>LIQUIDACIÓN</h2><div class="contenedor-tarjetas"></div></section>
+  </main>
+
+  <nav class="navegacion-fija" id="menu-lateral">
+    <button id="btn-menu" aria-label="Abrir menú"><i class="fa-solid fa-bars"></i></button>
+    <div class="menu-links" id="menu-lateral">
+      <a href="#proy-pr"><i class="fa-solid fa-print"></i><span class="nav-texto">PROY/PR</span></a>
+      <a href="#monitor"><i class="fa-solid fa-desktop"></i><span class="nav-texto">MONITOR</span></a>
+      <a href="#pcs"><i class="fa-solid fa-computer"></i><span class="nav-texto">PC'S</span></a>
+      <a href="#celeron"><i class="fa-solid fa-laptop"></i><span class="nav-texto">CELERON</span></a>
+      <a href="#i3-r3"><i class="fa-solid fa-laptop-code"></i><span class="nav-texto">i3/R3</span></a>
+      <a href="#i5-r5"><i class="fa-solid fa-laptop-code"></i><span class="nav-texto">i5/R5</span></a>
+      <a href="#i7-r7"><i class="fa-solid fa-laptop-code"></i><span class="nav-texto">i7/R7</span></a>
+      <a href="#i9-r9"><i class="fa-solid fa-laptop-code"></i><span class="nav-texto">i9/R9</span></a>
+      <a href="#gamer"><i class="fa-solid fa-gamepad"></i><span class="nav-texto">Gamer</span></a>
+      <a href="#liquidacion"><i class="fa-solid fa-tags"></i><span class="nav-texto">Liquidación</span></a>
+    </div>
+  </nav>
+
+  <div class="modal-overlay" id="modal-overlay">
+    <div class="modal-container" id="modal-container">
+      <button class="modal-close" id="modal-close" aria-label="Cerrar ventana">&times;</button>
+      <div class="modal-content" id="modal-content"></div>
+    </div>
+  </div>
+
+  <script src="https://www.gstatic.com/firebasejs/8.10.1/firebase-app.js"></script>
+  <script src="https://www.gstatic.com/firebasejs/8.10.1/firebase-auth.js"></script>
+  <script src="https://www.gstatic.com/firebasejs/8.10.1/firebase-firestore.js"></script>
+  
+  <script src="firebase-config.js"></script>
+  <script src="productos.js"></script>
+  <script src="script.js"></script>
+</body>
+</html>

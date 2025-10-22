@@ -1,0 +1,474 @@
+/* --- Estilos Generales y de Base --- */
+:root {
+    --color-primario: #2c3e50;
+    --color-secundario: #3498db;
+    --color-gamer: #9b59b6;
+    --color-fondo: #ecf0f1;
+    --color-tarjeta: #ffffff;
+    --sombra-tarjeta: 0 4px 15px rgba(0, 0, 0, 0.1);
+}
+
+* {
+    box-sizing: border-box;
+    margin: 0;
+    padding: 0;
+}
+
+html {
+    scroll-behavior: smooth;
+}
+
+body {
+    font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif;
+    background-color: var(--color-fondo);
+    color: var(--color-primario);
+    padding: 2rem 1rem;
+}
+
+body.modal-abierto {
+    overflow: hidden;
+}
+
+/* --- Secciones Superiores (Perfil y Filtros) --- */
+.perfil {
+    position: relative; /* Necesario para posicionar el botón de login */
+    text-align: center;
+    margin-bottom: 1.5rem;
+}
+
+.perfil h1 {
+    font-size: 3rem;
+    margin-bottom: 1rem;
+}
+
+.redes-sociales a {
+    color: var(--color-primario);
+    font-size: 2rem;
+    margin: 0 1rem;
+    text-decoration: none;
+    transition: color 0.3s ease, transform 0.3s ease;
+}
+
+.redes-sociales a:hover {
+    color: var(--color-secundario);
+    transform: scale(1.2);
+}
+
+/* ====== INICIO: Estilos del Botón de Login ====== */
+.login-container {
+    position: absolute;
+    top: 2rem;
+    right: 2rem;
+}
+
+.btn-login {
+    background-color: var(--color-secundario);
+    color: white;
+    padding: 10px 20px;
+    border-radius: 25px;
+    text-decoration: none;
+    font-weight: bold;
+    transition: background-color 0.3s ease, transform 0.3s ease;
+    display: inline-flex;
+    align-items: center;
+    gap: 8px; /* Espacio entre el ícono y el texto */
+}
+
+.btn-login:hover {
+    background-color: var(--color-primario);
+    transform: scale(1.05);
+}
+/* ====== FIN: Estilos del Botón de Login ====== */
+
+.contenedor-filtros {
+    background-color: var(--color-tarjeta);
+    padding: 1.5rem;
+    border-radius: 12px;
+    box-shadow: var(--sombra-tarjeta);
+    margin: 0 auto 3rem auto;
+    width: 100%;
+    max-width: 800px;
+}
+
+.contenedor-filtros h3 {
+    text-align: center;
+    margin-bottom: 1rem;
+    font-size: 1.5rem;
+}
+
+.opciones-filtro {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: center;
+    gap: 1.5rem;
+}
+
+.opciones-filtro label {
+    display: flex;
+    align-items: center;
+    cursor: pointer;
+    font-size: 1rem;
+    font-weight: 500;
+}
+
+.opciones-filtro input[type="checkbox"] {
+    margin-right: 0.5rem;
+    width: 1.2em;
+    height: 1.2em;
+    cursor: pointer;
+}
+
+/* --- Estructura de Secciones de Equipos --- */
+.seccion-equipos {
+    width: 100%;
+    max-width: 1200px;
+    margin: 0 auto 4rem auto;
+    scroll-margin-top: 2rem;
+}
+
+.seccion-equipos h2 {
+    text-align: center;
+    font-size: 2.5rem;
+    margin-bottom: 2rem;
+    border-bottom: 3px solid var(--color-secundario);
+    padding-bottom: 0.5rem;
+    display: inline-block;
+    width: 100%;
+}
+
+#gamer h2 {
+    border-bottom-color: var(--color-gamer);
+}
+
+/* --- Estilos de las Tarjetas --- */
+.contenedor-tarjetas {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(280px, 1fr));
+    gap: 2rem;
+}
+
+.tarjeta {
+    background-color: var(--color-tarjeta);
+    border-radius: 15px;
+    box-shadow: var(--sombra-tarjeta);
+    overflow: hidden;
+    cursor: pointer;
+    transition: transform 0.3s ease, box-shadow 0.3s ease;
+    display: flex;
+    flex-direction: column;
+}
+
+.tarjeta:hover {
+    transform: translateY(-5px);
+    box-shadow: 0 8px 25px rgba(0, 0, 0, 0.15);
+}
+
+.tarjeta.oculto {
+    display: none;
+}
+
+.tarjeta-imagen-principal {
+    width: 100%;
+    height: 70%;
+    object-fit: cover;
+    background-color: #eee;
+}
+
+/* --- Contenido de la Tarjeta --- */
+.tarjeta-contenido {
+    padding: 1.5rem;
+    display: flex;
+    flex-direction: column;
+    flex-grow: 1;
+}
+
+.tarjeta-titulo {
+    font-size: 1.4rem;
+    margin-bottom: 0.5rem;
+}
+
+.tarjeta-marca {
+    font-size: 0.9rem;
+    font-weight: bold;
+    color: #7f8c8d;
+    margin-bottom: 0.5rem;
+    text-transform: uppercase;
+}
+
+.tarjeta-subtitulo {
+    font-size: 0.9rem;
+    color: #7f8c8d;
+    margin-bottom: 1rem;
+}
+
+.tarjeta-precio {
+    font-size: 1.75rem;
+    font-weight: bold;
+    color: var(--color-secundario);
+    margin-bottom: 1rem;
+    margin-top: auto;
+}
+
+.tarjeta-caracteristicas {
+    display: none;
+}
+
+.whatsapp-btn {
+    background-color: #25D366;
+    color: white;
+    text-decoration: none;
+    padding: 10px 15px;
+    border-radius: 25px;
+    text-align: center;
+    font-weight: bold;
+    margin-top: 1rem;
+    transition: background-color 0.3s ease;
+}
+
+.whatsapp-btn:hover {
+    background-color: #128C7E;
+}
+
+.whatsapp-btn .fab {
+    margin-right: 8px;
+}
+
+/* --- ESTILOS DE LA VENTANA MODAL --- */
+.modal-overlay {
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    background-color: rgba(0, 0, 0, 0.75);
+    z-index: 2000;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    opacity: 0;
+    visibility: hidden;
+    transition: opacity 0.3s ease, visibility 0.3s ease;
+    padding: 1rem;
+}
+
+.modal-overlay.visible {
+    opacity: 1;
+    visibility: visible;
+}
+
+.modal-container {
+    background-color: var(--color-tarjeta);
+    border-radius: 15px;
+    box-shadow: 0 10px 40px rgba(0, 0, 0, 0.3);
+    width: 100%;
+    max-width: 800px;
+    max-height: 90vh;
+    overflow-y: auto;
+    position: relative;
+    transform: scale(0.9);
+    transition: transform 0.3s ease;
+}
+
+.modal-overlay.visible .modal-container {
+    transform: scale(1);
+}
+
+.modal-close {
+    position: absolute;
+    top: 15px;
+    right: 15px;
+    background: none;
+    border: none;
+    font-size: 2.5rem;
+    color: #7f8c8d;
+    cursor: pointer;
+    line-height: 1;
+    z-index: 2010;
+}
+
+/* --- ESTILOS DEL CARRUSEL Y CONTENIDO DENTRO DEL MODAL --- */
+.modal-content .carousel {
+    position: relative;
+    width: 100%;
+    height: 100%;
+    overflow: hidden;
+    border-top-left-radius: 15px;
+    border-top-right-radius: 15px;
+    background-color: #eee;
+}
+
+.modal-content .carousel-track {
+    display: flex;
+    height: 100%;
+    transition: transform 0.5s ease;
+}
+
+.modal-content .carousel-slide {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    flex-shrink: 0;
+}
+
+.modal-content .carousel-btn {
+    position: absolute;
+    top: 50%;
+    transform: translateY(-50%);
+    background-color: rgba(0, 0, 0, 0.5);
+    color: white;
+    border: none;
+    font-size: 1.5rem;
+    padding: 0.5rem;
+    width: 40px;
+    height: 40px;
+    border-radius: 50%;
+    cursor: pointer;
+    z-index: 10;
+    opacity: 1;
+}
+
+.modal-content .carousel-btn.prev {
+    left: 10px;
+}
+
+.modal-content .carousel-btn.next {
+    right: 10px;
+}
+
+.modal-content .tarjeta-contenido {
+    padding: 2rem;
+}
+
+.modal-content .tarjeta-caracteristicas {
+    display: block;
+    list-style: none;
+    padding-left: 0;
+    margin-bottom: 1.5rem;
+}
+
+.modal-content .tarjeta-caracteristicas li {
+    margin-bottom: 0.5rem;
+    line-height: 1.5;
+}
+
+.modal-content .tarjeta-caracteristicas li::before {
+    content: '✓';
+    color: var(--color-secundario);
+    margin-right: 0.5rem;
+    font-weight: bold;
+}
+
+.modal-content .tarjeta-precio {
+    margin-top: 0;
+}
+
+/* --- Botones de Navegación Fijos --- */
+.navegacion-fija {
+    position: fixed;
+    bottom: 20px;
+    right: 20px;
+    z-index: 1000;
+    display: flex;
+    flex-direction: column;
+    align-items: flex-end;
+}
+
+#btn-menu {
+    background: var(--color-primario);
+    border: none;
+    color: #fff;
+    font-size: 1.5rem;
+    width: 50px;
+    height: 50px;
+    border-radius: 50%;
+    cursor: pointer;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    margin-bottom: 10px;
+    box-shadow: 0 4px 10px rgba(0, 0, 0, .25);
+}
+
+.menu-links {
+    display: none;
+    flex-direction: column;
+    gap: 10px;
+}
+
+.navegacion-fija.expanded .menu-links {
+    display: flex;
+}
+
+.menu-links a {
+    background-color: var(--color-primario);
+    color: #fff;
+    text-decoration: none;
+    padding: 12px 20px;
+    border-radius: 30px;
+    display: flex;
+    align-items: center;
+    box-shadow: 0 4px 10px rgba(0, 0, 0, .25);
+    transition: background-color .3s ease, transform .3s ease;
+    font-weight: 500;
+}
+
+.menu-links a:hover {
+    background-color: var(--color-secundario);
+    transform: scale(1.1);
+}
+
+.menu-links a .nav-texto {
+    margin-left: 8px;
+}
+
+/* --- Diseño Responsivo --- */
+@media (max-width: 768px) {
+    .perfil h1 {
+        font-size: 2.5rem;
+    }
+    .seccion-equipos h2 {
+        font-size: 2rem;
+    }
+}
+
+@media (max-width: 600px) {
+    body {
+        padding: 1rem .5rem;
+    }
+    .perfil h1 {
+        font-size: 2rem;
+    }
+    .redes-sociales a {
+        font-size: 1.8rem;
+    }
+    .opciones-filtro {
+        gap: 1rem;
+        justify-content: space-around;
+    }
+    .navegacion-fija {
+        right: 10px;
+        bottom: 10px;
+    }
+    .menu-links a {
+        width: 50px;
+        height: 50px;
+        padding: 0;
+        justify-content: center;
+    }
+    .menu-links a .nav-texto {
+        display: none;
+    }
+    .modal-content .carousel {
+        height: 250px;
+    }
+    .modal-content .tarjeta-contenido {
+        padding: 1.5rem;
+    }
+
+    /* ====== INICIO: Ajuste responsivo del botón de Login ====== */
+    .login-container {
+        position: static; /* Quita el posicionamiento absoluto en pantallas pequeñas */
+        margin-bottom: 1rem; /* Añade un espacio debajo */
+    }
+    /* ====== FIN: Ajuste responsivo del botón de Login ====== */
+}
